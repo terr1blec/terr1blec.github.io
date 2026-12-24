@@ -1,0 +1,108 @@
+/* Use the title's link for the thumbnail as well, without a second tab stop. */
+#about .space-y-4 .line-clamp-2,
+main .space-y-6 .line-clamp-3 { display: block; overflow: visible }
+#about h3 a[href="https://lark-ai-lab.github.io/specagent.github.io/"] {
+  --figure: url("/papers/figures/specagent.png");
+}
+#about h3 a[href="https://lark-ai-lab.github.io/envfactory.github.io/"] {
+  --figure: url("/papers/envfactory/pipeline.png");
+}
+#about h3 a[href="https://lark-ai-lab.github.io/Recurva/"] {
+  --figure: url("/papers/figures/recurva.png");
+  --figure-fit: cover;
+}
+#about h3 a[href="https://safebuild.github.io/gems/"] {
+  --figure: url("/papers/safebuild/pipeline.png");
+}
+#about .space-y-4 > div:has(> h3 a) {
+  --thumb: 27%;
+  position: relative;
+  padding-left: calc(var(--thumb) + 2rem);
+  min-height: 9.5rem;
+}
+#about .space-y-4 > div > h3 a::before {
+  content: "";
+  position: absolute;
+  left: 1rem;
+  top: 50%;
+  transform: translateY(-50%);
+  width: var(--thumb);
+  aspect-ratio: 1.65;
+  background: white var(--figure) center / var(--figure-fit, contain) no-repeat;
+  border-radius: 6px;
+  box-shadow: 0 0 0 1px rgb(148 163 184 / 20%);
+}
+
+/* The full archive already renders native PRISM preview images. */
+main .space-y-6 .flex:has(> .flex-grow > h3 a) {
+  position: relative;
+  align-items: center;
+}
+main .space-y-6 .flex-grow:has(> h3 a) { min-width: 0 }
+main .space-y-6 .aspect-video:has(img[data-nimg]) {
+  background: white;
+  aspect-ratio: 1.65;
+}
+main .space-y-6 img[data-nimg] { object-fit: contain }
+main .space-y-6 img[src="/papers/figures/recurva.png"] { object-fit: cover }
+main .space-y-6 .flex-grow > h3 a::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 0;
+  transform: translateY(-50%);
+  width: 12rem;
+  aspect-ratio: 1.65;
+  border-radius: 6px;
+}
+main h3 a:is(:hover, :focus-visible)::before { outline: 2px solid currentColor }
+@media (max-width: 767px) {
+  main .space-y-6 .flex-grow > h3 a::before {
+    transform: none;
+    top: 0;
+    width: 100%;
+  }
+  main .space-y-6 .flex-grow:has(> h3 a) { width: 100% }
+}
+@media (max-width: 599px) {
+  #about .space-y-4 > div:has(> h3 a) { padding-left: 1rem }
+  #about .space-y-4 > div > h3 a::before {
+    position: static;
+    display: block;
+    width: 100%;
+    margin-bottom: 1rem;
+    transform: none;
+    aspect-ratio: 2;
+  }
+}
+
+/* Internship cards share PRISM's card layout on direct and in-app loads. */
+main .grid > div:has(.employer-logo) {
+  position: relative;
+  padding-left: 6.75rem;
+}
+.employer-logo {
+  position: absolute;
+  top: 50%;
+  left: 1.5rem;
+  transform: translateY(-50%);
+  width: 3.75rem;
+  height: 3.75rem;
+  object-fit: contain;
+  background: white;
+  border-radius: 6px;
+}
+.employer-logo[src$="ant.svg"] {
+  object-fit: cover;
+  object-position: left;
+  padding: 5px;
+}
+.employer-logo[src$="cas.jpg"],
+.employer-logo[src$="yinwang.png"] { padding: 4px }
+main .grid > div:has(.employer-logo) > p { margin-bottom: 0 }
+@media (max-width: 640px) {
+  main .grid > div:has(.employer-logo) { padding: 1rem 1rem 1rem 4.75rem }
+  .employer-logo { top: 1rem; left: 1rem; transform: none; width: 2.875rem; height: 2.875rem }
+  main .grid .flex:has(.employer-logo) { flex-direction: column; gap: .375rem }
+  main h3:has(.employer-logo) { font-size: 1.125rem; line-height: 1.35 }
+}

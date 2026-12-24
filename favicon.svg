@@ -1,3 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="32" height="32">
-  <text x="50%" y="50%" dominant-baseline="central" text-anchor="middle" font-size="80">💪</text>
-</svg> 
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <title>Zilin Wang</title>
+  <rect width="64" height="64" rx="14" fill="#1E293B"/>
+  <path fill="#FFFEFA" d="M14 12h36v3L23 47h15v5H10v-3l27-32H26c-6 0-8 2-10 9h-4z"/>
+  <circle cx="48" cy="47" r="5.5" fill="#FFB44F"/>
+</svg>
